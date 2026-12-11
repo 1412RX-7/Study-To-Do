@@ -1,0 +1,136 @@
+
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <img class="app-icon" src="image/todo.svg" alt="ToDoアイコン">
+      <h1>Study ToDo</h1>
+    </header>
+
+    <!-- カレンダーとタイマー -->
+    <section class="workspace">
+
+      <!-- カレンダー -->
+      <section class="calendar-panel">
+        <div class="section-heading">
+          <h2>Calendar</h2>
+        </div>
+
+        <div class="calendar-navigation">
+          <button type="button" id="prev-month" aria-label="前の月">‹</button>
+          <h3 id="month-label"></h3>
+          <button type="button" id="next-month" aria-label="次の月">›</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span>土</span>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <p class="calendar-note">日付を選択して予定を確認しよう</p>
+      </section>
+
+      <!-- タイマー -->
+      <section class="timer-panel">
+        <div class="section-heading">
+          <h2>Study Timer</h2>
+        </div>
+
+        <p id="timer-caption">集中する時間を設定しよう</p>
+
+        <div class="timer-display" id="timer-display">25:00</div>
+
+        <div class="timer-setting">
+          <label for="timer-minutes">時間（分）</label>
+          <input
+            type="number"
+            id="timer-minutes"
+            min="1"
+            max="180"
+            value="25"
+          >
+        </div>
+
+        <div class="timer-buttons">
+          <button type="button" id="timer-start">スタート</button>
+          <button type="button" id="timer-pause" disabled>一時停止</button>
+          <button type="button" id="timer-reset">リセット</button>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ToDo追加 -->
+    <section class="todo-section">
+      <div class="section-heading">
+        <h2>New ToDo</h2>
+      </div>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">やること</label>
+        <div class="form-row">
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            placeholder="例：数学の問題集を解く"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label for="todo-date">日付</label>
+          <input id="todo-date" type="date" required>
+        </div>
+
+        <div class="form-row">
+          <label for="todo-priority">優先度</label>
+          <select id="todo-priority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+
+        <button type="submit" id="submit-button">追加</button>
+      </form>
+    </section>
+
+    <!-- ToDo一覧 -->
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <h2 id="todo-heading">ToDo List</h2>
+      </div>
+
+      <div class="todo-summary">
+        <span id="selected-date-label"></span>
+        <span id="task-count">0件</span>
+        <span id="completed-count">完了 0件</span>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-message" class="empty-message">ToDoはありません。</p>
+    </section>
+
+    <footer>データはこのブラウザに保存されます。</footer>
+
+  </main>
+</body>
+</html>
