@@ -8,22 +8,27 @@
   <title>Study ToDo</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="drag.js" defer></script>
 </head>
 <body>
   <main class="app">
 
     <header class="app-header">
       <img class="app-icon" src="image/todo.svg" alt="ToDoアイコン">
-      <h1>Study ToDo</h1>
+      <div>
+        <p class="eyebrow">MY DAILY PLANNER</p>
+        <h1>Study ToDo</h1>
+      </div>
+      <p class="header-note">Make every day count.</p>
     </header>
 
-    <!-- カレンダーとタイマー -->
     <section class="workspace">
 
       <!-- カレンダー -->
       <section class="calendar-panel">
         <div class="section-heading">
           <h2>Calendar</h2>
+          <span class="section-caption">SCHEDULE</span>
         </div>
 
         <div class="calendar-navigation">
@@ -33,13 +38,8 @@
         </div>
 
         <div class="calendar-weekdays">
-          <span>日</span>
-          <span>月</span>
-          <span>火</span>
-          <span>水</span>
-          <span>木</span>
-          <span>金</span>
-          <span>土</span>
+          <span>日</span><span>月</span><span>火</span>
+          <span>水</span><span>木</span><span>金</span><span>土</span>
         </div>
 
         <div id="calendar-grid" class="calendar-grid"></div>
@@ -47,10 +47,16 @@
         <p class="calendar-note">日付を選択して予定を確認しよう</p>
       </section>
 
-      <!-- タイマー -->
-      <section class="timer-panel">
-        <div class="section-heading">
+      <!-- 浮遊タイマー -->
+      <section class="timer-panel" id="timer-panel">
+        <div class="timer-topline">
+          <span>FOCUS TIME</span>
+          <span class="drag-mark">✣ DRAG</span>
+        </div>
+
+        <div class="section-heading timer-heading" id="timer-drag-handle">
           <h2>Study Timer</h2>
+          <span class="clock-symbol">✳</span>
         </div>
 
         <p id="timer-caption">集中する時間を設定しよう</p>
@@ -59,20 +65,17 @@
 
         <div class="timer-setting">
           <label for="timer-minutes">時間（分）</label>
-          <input
-            type="number"
-            id="timer-minutes"
-            min="1"
-            max="180"
-            value="25"
-          >
+          <input type="number" id="timer-minutes"
+            min="1" max="180" value="25">
         </div>
 
         <div class="timer-buttons">
-          <button type="button" id="timer-start">スタート</button>
-          <button type="button" id="timer-pause" disabled>一時停止</button>
-          <button type="button" id="timer-reset">リセット</button>
+          <button type="button" id="timer-start">START</button>
+          <button type="button" id="timer-pause" disabled>PAUSE</button>
+          <button type="button" id="timer-reset">RESET</button>
         </div>
+
+        <div class="timer-bottomline">— TAKE YOUR TIME —</div>
       </section>
 
     </section>
@@ -81,26 +84,22 @@
     <section class="todo-section">
       <div class="section-heading">
         <h2>New ToDo</h2>
+        <span class="section-caption">WRITE IT DOWN</span>
       </div>
 
       <form id="todo-form" class="todo-form">
-        <label for="todo-input">やること</label>
-        <div class="form-row">
-          <input
-            id="todo-input"
-            type="text"
-            maxlength="100"
-            placeholder="例：数学の問題集を解く"
-            required
-          >
+        <div class="form-field task-field">
+          <label for="todo-input">やること</label>
+          <input id="todo-input" type="text" maxlength="100"
+            placeholder="例：数学の問題集を解く" required>
         </div>
 
-        <div class="form-row">
+        <div class="form-field">
           <label for="todo-date">日付</label>
           <input id="todo-date" type="date" required>
         </div>
 
-        <div class="form-row">
+        <div class="form-field">
           <label for="todo-priority">優先度</label>
           <select id="todo-priority">
             <option value="high">高</option>
@@ -109,7 +108,9 @@
           </select>
         </div>
 
-        <button type="submit" id="submit-button">追加</button>
+        <button type="submit" id="submit-button" class="add-button">
+          ＋ 追加
+        </button>
       </form>
     </section>
 
@@ -117,6 +118,7 @@
     <section class="todo-section" aria-labelledby="todo-heading">
       <div class="section-heading">
         <h2 id="todo-heading">ToDo List</h2>
+        <span class="section-caption">YOUR TASKS</span>
       </div>
 
       <div class="todo-summary">
@@ -126,10 +128,15 @@
       </div>
 
       <ul id="todo-list" class="todo-list"></ul>
-      <p id="empty-message" class="empty-message">ToDoはありません。</p>
+      <p id="empty-message" class="empty-message">
+        ToDoはありません。
+      </p>
     </section>
 
-    <footer>データはこのブラウザに保存されます。</footer>
+    <footer>
+      <span>STUDY / PLAN / GROW</span>
+      <span>データはこのブラウザに保存されます。</span>
+    </footer>
 
   </main>
 </body>

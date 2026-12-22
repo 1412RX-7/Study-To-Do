@@ -3,18 +3,17 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
 
 :root {
-  --navy: #263449;
-  --navy-light: #3c4c62;
-  --ivory: #f7f4ec;
-  --paper: #fffdf8;
-  --gold: #ad9160;
+  --navy: #29364a;
+  --navy-light: #43516a;
+  --ivory: #f4efe3;
+  --paper: #fffdf7;
+  --gold: #ad8b55;
   --gold-light: #d8c7a4;
-  --text: #303b49;
-  --muted: #8b8b84;
-  --line: #e6dfd1;
-  --red: #a75d56;
-  --green: #72816b;
-  --shadow: 0 12px 35px rgba(27, 37, 50, 0.08);
+  --burgundy: #914d50;
+  --text: #353b43;
+  --muted: #928b7e;
+  --line: #ded5c5;
+  --shadow: 0 10px 30px rgba(40, 43, 49, 0.09);
 }
 
 * {
@@ -29,14 +28,13 @@ body {
   font-family: "Noto Serif JP", serif;
   background-color: var(--ivory);
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(173, 145, 96, 0.16) 1px, transparent 1.5px),
-    linear-gradient(135deg, rgba(255,255,255,0.48), transparent 55%);
-  background-size: 24px 24px, 100% 100%;
+    radial-gradient(circle at 1px 1px,
+      rgba(173, 139, 85, 0.15) 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255,255,255,.5), transparent 60%);
+  background-size: 22px 22px, 100% 100%;
 }
 
-button,
-input,
-select {
+button, input, select {
   font: inherit;
 }
 
@@ -58,120 +56,119 @@ select:focus-visible {
 
 .app-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  padding: 0 4px 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid rgba(173, 145, 96, 0.42);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  gap: 14px;
+  padding: 0 4px 23px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--navy);
 }
 
 .app-icon {
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
 }
 
 .eyebrow {
-  margin: 0 0 5px;
-  color: var(--gold);
+  margin: 0 0 3px;
+  color: var(--burgundy);
   font-family: "DM Serif Display", serif;
   font-size: 10px;
-  letter-spacing: 2.2px;
+  letter-spacing: 2.5px;
 }
 
-h1,
-h2,
-h3,
-p {
+h1, h2, h3, p {
   margin-top: 0;
 }
 
 h1 {
   margin: 0;
   color: var(--navy);
-  font-family: "DM Serif Display", "Noto Serif JP", serif;
-  font-size: 30px;
+  font-family: "DM Serif Display", serif;
+  font-size: 32px;
   font-weight: 400;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .header-note {
-  margin: 0;
+  margin: 0 0 0 auto;
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.4px;
+  font-family: "DM Serif Display", serif;
+  font-size: 13px;
+  font-style: italic;
 }
 
-.panel {
-  position: relative;
+.workspace {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.calendar-panel,
+.todo-section {
   min-width: 0;
-  padding: 24px;
+  padding: 25px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 3px;
   background: var(--paper);
   box-shadow: var(--shadow);
 }
 
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
-  gap: 20px;
-  align-items: stretch;
-  margin-bottom: 22px;
-}
-
-.panel-heading {
+.section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 22px;
+  padding-bottom: 13px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
 }
 
-.panel-heading h2 {
+.section-heading h2 {
   margin: 0;
   color: var(--navy);
-  font-size: 19px;
-  font-weight: 600;
+  font-family: "DM Serif Display", serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 1px;
 }
 
-.month-navigation {
+.section-caption {
+  color: var(--gold);
+  font-family: "DM Serif Display", serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.calendar-navigation {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 13px;
-  color: var(--navy);
+  gap: 18px;
+  margin: 10px 0 20px;
 }
 
-.month-navigation strong {
-  min-width: 105px;
+.calendar-navigation h3 {
+  min-width: 140px;
+  margin: 0;
+  color: var(--navy);
   text-align: center;
   font-family: "DM Serif Display", serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 400;
 }
 
-.nav-button {
-  width: 29px;
-  height: 29px;
-  padding: 0;
-  border: 1px solid var(--line);
+.calendar-navigation button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gold-light);
   border-radius: 50%;
   color: var(--navy);
   background: transparent;
-  font-family: serif;
   font-size: 22px;
   line-height: 1;
-  transition: background 0.2s, color 0.2s;
 }
 
-.nav-button:hover {
+.calendar-navigation button:hover {
   color: white;
   background: var(--navy);
 }
@@ -184,14 +181,14 @@ h1 {
 }
 
 .calendar-weekdays {
-  padding-bottom: 9px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: 11px;
 }
 
 .calendar-weekdays span:first-child {
-  color: var(--red);
+  color: var(--burgundy);
 }
 
 .calendar-weekdays span:last-child {
@@ -200,42 +197,41 @@ h1 {
 
 .calendar-grid {
   row-gap: 5px;
-  padding-top: 9px;
+  padding-top: 10px;
 }
 
 .calendar-day {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 42px;
+  min-height: 47px;
   padding: 4px 0;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 3px;
   color: var(--text);
   background: transparent;
   font-size: 12px;
-  transition: background 0.15s, border-color 0.15s;
+  transition: .15s;
 }
 
 .calendar-day:hover {
   border-color: var(--gold-light);
-  background: #f8f3e9;
+  background: #f5efe2;
 }
 
 .calendar-day.other-month {
-  color: #c9c5bc;
+  color: #c9c2b6;
 }
 
 .calendar-day.today {
-  color: var(--red);
+  color: var(--burgundy);
   font-weight: 700;
 }
 
 .calendar-day.selected {
-  border-color: var(--gold);
+  border-color: var(--navy);
   color: white;
   background: var(--navy);
 }
@@ -244,7 +240,7 @@ h1 {
   color: white;
 }
 
-.calendar-day .day-number {
+.day-number {
   line-height: 1.2;
 }
 
@@ -263,187 +259,220 @@ h1 {
   background: white;
 }
 
-.calendar-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 17px;
-  padding-top: 13px;
+.calendar-note {
+  margin: 16px 0 0;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 10px;
+  text-align: center;
 }
 
-.calendar-legend span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.legend-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-
-.today-dot {
-  background: var(--red);
-}
-
-.task-dot {
-  background: var(--gold);
-}
-
-.selected-dot {
-  background: var(--navy);
-}
+/* =================================
+   浮遊タイマー
+================================= */
 
 .timer-panel {
+  position: fixed;
+  z-index: 1000;
+  top: 125px;
+  right: 25px;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
+  width: 285px;
+  padding: 18px 19px 15px;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  color: var(--navy);
   background:
-    linear-gradient(145deg, rgba(255,255,255,0.04), transparent 55%),
-    var(--navy);
-  border-color: var(--navy);
-  color: var(--ivory);
+    radial-gradient(circle at 1px 1px,
+      rgba(173,139,85,.12) 1px, transparent 1.5px),
+    var(--paper);
+  background-size: 12px 12px;
+  box-shadow: 0 12px 35px rgba(30, 35, 45, .2);
+  touch-action: pan-y;
 }
 
-.timer-panel .panel-heading {
-  margin-bottom: 28px;
-}
-
-.timer-panel .panel-heading h2 {
-  color: var(--ivory);
-}
-
-.timer-panel .eyebrow {
-  color: var(--gold-light);
-}
-
-.timer-decoration {
-  color: var(--gold-light);
-  font-size: 21px;
-}
-
-.timer-display {
-  margin: 12px 0 5px;
-  color: var(--ivory);
+.timer-topline,
+.timer-bottomline {
+  width: 100%;
+  color: var(--gold);
   font-family: "DM Serif Display", serif;
-  font-size: clamp(48px, 6vw, 65px);
-  font-variant-numeric: tabular-nums;
+  font-size: 9px;
   letter-spacing: 2px;
   text-align: center;
 }
 
-.timer-caption {
-  min-height: 20px;
-  margin: 0 0 27px;
-  color: #c6c9ca;
-  font-size: 11px;
+.timer-topline {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drag-mark {
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.timer-heading {
+  width: 100%;
+  margin: 10px 0 3px;
+  padding: 0 0 8px;
+  border-bottom: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.timer-heading:active {
+  cursor: grabbing;
+}
+
+.timer-heading h2 {
+  font-size: 19px;
+}
+
+.clock-symbol {
+  color: var(--gold);
+  font-size: 19px;
+}
+
+#timer-caption {
+  min-height: 18px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
   text-align: center;
+}
+
+/* 文字盤 */
+.timer-display {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 175px;
+  height: 175px;
+  margin: 17px auto;
+  border: 5px solid var(--navy);
+  border-radius: 50%;
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  color: var(--navy);
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      var(--gold) 0deg 1deg,
+      transparent 1deg 30deg
+    ),
+    var(--ivory);
+  background-size: 100% 100%;
+  background-clip: padding-box;
+  font-family: "DM Serif Display", serif;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 0 5px var(--paper);
+}
+
+.timer-display::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  top: 25%;
+  width: 4px;
+  height: 25%;
+  border-radius: 4px;
+  background: var(--navy);
+  transform: rotate(35deg);
+  transform-origin: 50% 100%;
+  z-index: -1;
+}
+
+.timer-display::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 17%;
+  width: 2px;
+  height: 33%;
+  border-radius: 4px;
+  background: var(--burgundy);
+  transform: rotate(145deg);
+  transform-origin: 50% 100%;
+  z-index: -1;
 }
 
 .timer-setting {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  color: #e5e0d5;
-  font-size: 12px;
+  gap: 10px;
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .timer-setting input {
-  width: 68px;
-  padding: 7px 8px;
-  border: 1px solid #657185;
-  border-radius: 3px;
-  color: white;
-  background: #34445b;
+  width: 60px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--navy);
+  background: white;
   text-align: center;
 }
 
-.timer-setting input:disabled {
-  opacity: 0.6;
-}
-
-.timer-controls {
+.timer-buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-.primary-button,
-.secondary-button,
-.text-button {
-  min-height: 37px;
-  padding: 8px 15px;
-  border-radius: 3px;
-  font-size: 12px;
-  transition: opacity 0.2s, background 0.2s;
-}
-
-.primary-button {
-  border: 1px solid var(--gold);
-  color: white;
-  background: var(--gold);
-}
-
-.primary-button:hover {
-  background: #96794e;
-}
-
-.secondary-button {
-  border: 1px solid #8290a1;
-  color: white;
+.timer-buttons button {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  color: var(--navy);
   background: transparent;
-}
-
-.secondary-button:hover {
-  background: rgba(255,255,255,0.1);
-}
-
-.text-button {
-  border: 1px solid transparent;
-  color: #d0d3d6;
-  background: transparent;
-}
-
-.text-button:hover {
-  color: white;
-  text-decoration: underline;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.4;
-}
-
-.timer-note {
-  margin: auto 0 0;
-  padding-top: 25px;
-  color: #b9c0c9;
+  font-family: "DM Serif Display", serif;
   font-size: 10px;
-  text-align: center;
+  letter-spacing: 1px;
 }
 
-.todo-panel {
-  padding: 27px;
+#timer-start {
+  color: white;
+  background: var(--navy);
 }
 
-.todo-heading {
-  align-items: end;
-  margin-bottom: 23px;
+.timer-buttons button:hover:not(:disabled) {
+  color: white;
+  background: var(--burgundy);
+  border-color: var(--burgundy);
 }
 
-.selected-date {
-  margin: 0;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 600;
+.timer-buttons button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.timer-bottomline {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* =================================
+   ToDo
+================================= */
+
+.todo-section {
+  margin-bottom: 22px;
 }
 
 .todo-form {
@@ -453,7 +482,7 @@ button:disabled {
   align-items: end;
   padding: 18px;
   border: 1px solid var(--line);
-  background: #faf8f2;
+  background: #f8f4eb;
 }
 
 .form-field {
@@ -463,8 +492,7 @@ button:disabled {
   min-width: 0;
 }
 
-.form-field label,
-.timer-setting label {
+.form-field label {
   color: var(--muted);
   font-size: 11px;
 }
@@ -475,8 +503,8 @@ button:disabled {
   min-width: 0;
   height: 38px;
   padding: 7px 9px;
-  border: 1px solid #ded8cc;
-  border-radius: 3px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
   color: var(--text);
   background: white;
   font-size: 12px;
@@ -488,30 +516,33 @@ button:disabled {
 
 .add-button {
   height: 38px;
-  white-space: nowrap;
+  padding: 7px 15px;
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  color: white;
+  background: var(--navy);
+  font-size: 12px;
 }
 
-.list-subheading {
+.add-button:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.todo-summary {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 27px;
-  padding-bottom: 10px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
-}
-
-.list-subheading h3 {
-  margin: 0;
-  color: var(--navy);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.list-subheading p {
-  margin: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
+}
+
+#selected-date-label {
+  color: var(--burgundy);
+  font-weight: 600;
 }
 
 .todo-list {
@@ -525,18 +556,17 @@ button:disabled {
 
 .todo-item {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   padding: 13px 12px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--gold-light);
-  border-radius: 3px;
   background: white;
 }
 
 .todo-item.priority-high {
-  border-left-color: var(--red);
+  border-left-color: var(--burgundy);
 }
 
 .todo-item.priority-medium {
@@ -548,7 +578,7 @@ button:disabled {
 }
 
 .todo-item.completed {
-  opacity: 0.62;
+  opacity: .62;
 }
 
 .todo-check {
@@ -578,7 +608,6 @@ button:disabled {
   display: inline-block;
   margin-top: 5px;
   padding: 2px 7px;
-  border-radius: 2px;
   font-size: 9px;
 }
 
@@ -597,7 +626,8 @@ button:disabled {
   background: #edf1e9;
 }
 
-.todo-actions {
+.todo-actions,
+.edit-actions {
   display: flex;
   gap: 5px;
 }
@@ -605,7 +635,7 @@ button:disabled {
 .small-button {
   padding: 6px 9px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 2px;
   color: var(--navy);
   background: white;
   font-size: 10px;
@@ -616,7 +646,7 @@ button:disabled {
 }
 
 .delete-button {
-  color: var(--red);
+  color: var(--burgundy);
 }
 
 .edit-form {
@@ -640,15 +670,10 @@ button:disabled {
   height: 34px;
   padding: 5px 7px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 2px;
   color: var(--text);
   background: white;
   font-size: 11px;
-}
-
-.edit-actions {
-  display: flex;
-  gap: 5px;
 }
 
 .empty-message {
@@ -662,16 +687,6 @@ button:disabled {
   display: none;
 }
 
-.list-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 15px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10px;
-}
-
 footer {
   display: flex;
   justify-content: space-between;
@@ -679,26 +694,18 @@ footer {
   padding: 18px 4px 0;
   color: var(--muted);
   font-size: 10px;
-  letter-spacing: 0.4px;
 }
 
 footer span:first-child {
-  color: var(--gold);
+  color: var(--burgundy);
   font-family: "DM Serif Display", serif;
   letter-spacing: 1.5px;
 }
 
+/* スマホ */
 @media (max-width: 760px) {
   body {
     padding: 22px 13px 35px;
-  }
-
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .timer-panel {
-    min-height: 320px;
   }
 
   .todo-form {
@@ -720,6 +727,21 @@ footer span:first-child {
   .edit-form input:first-child {
     grid-column: 1 / -1;
   }
+
+  .timer-panel {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    width: min(260px, calc(100vw - 24px));
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .timer-display {
+    width: 145px;
+    height: 145px;
+    font-size: 25px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -729,10 +751,7 @@ footer span:first-child {
 
   .app-header {
     align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-    padding-bottom: 17px;
-    margin-bottom: 15px;
+    flex-wrap: wrap;
   }
 
   h1 {
@@ -740,53 +759,22 @@ footer span:first-child {
   }
 
   .header-note {
-    padding-left: 56px;
+    width: 100%;
+    margin-left: 60px;
   }
 
-  .panel {
+  .calendar-panel,
+  .todo-section {
     padding: 17px 13px;
   }
 
-  .panel-heading h2 {
-    font-size: 17px;
-  }
-
-  .month-navigation {
-    gap: 7px;
-  }
-
-  .month-navigation strong {
-    min-width: 90px;
-    font-size: 15px;
-  }
-
   .calendar-day {
-    min-height: 38px;
+    min-height: 39px;
     font-size: 11px;
   }
 
-  .calendar-legend {
-    gap: 9px;
-    font-size: 9px;
-  }
-
-  .todo-panel {
-    padding: 20px 13px;
-  }
-
-  .todo-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .todo-form {
-    gap: 9px;
-    padding: 12px;
-  }
-
   .todo-item {
-    grid-template-columns: 19px minmax(0, 1fr) auto;
+    grid-template-columns: 19px minmax(0, 1fr);
     gap: 7px;
     padding: 11px 8px;
   }
@@ -800,16 +788,316 @@ footer span:first-child {
     grid-column: 1 / -1;
   }
 
-  .list-subheading h3 {
-    font-size: 13px;
-  }
-
-  .list-subheading p {
-    font-size: 9px;
-  }
-
   footer {
     flex-direction: column;
     gap: 5px;
+  }
+}
+
+/* =====================================
+   修正：カレンダー表示と目覚まし時計
+===================================== */
+
+/* カレンダーを確実に表示 */
+.workspace {
+  display: block;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.calendar-panel {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* タイマーの初期位置を右下へ移動 */
+.timer-panel {
+  top: auto;
+  right: 25px;
+  bottom: 25px;
+  left: auto;
+  width: 285px;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: var(--paper);
+  overflow: visible;
+}
+
+/* 目覚まし時計のベル */
+.timer-panel::before,
+.timer-panel::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  width: 48px;
+  height: 25px;
+  border: 3px solid var(--navy);
+  border-radius: 50% 50% 5px 5px;
+  background: linear-gradient(
+    145deg,
+    #e7d4a8,
+    #b18d53
+  );
+  box-shadow: 0 3px 3px rgba(0,0,0,.12);
+  z-index: -1;
+}
+
+.timer-panel::before {
+  left: 48px;
+  transform: rotate(-20deg);
+}
+
+.timer-panel::after {
+  right: 48px;
+  transform: rotate(20deg);
+}
+
+/* 時計の文字盤 */
+.timer-display {
+  position: relative;
+  isolation: isolate;
+  width: 175px;
+  height: 175px;
+  border: 6px solid var(--navy);
+  border-radius: 50%;
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  color: var(--navy);
+  background:
+    radial-gradient(
+      circle at center,
+      var(--burgundy) 0 3px,
+      transparent 4px
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      var(--navy) 0deg 2deg,
+      transparent 2deg 30deg
+    ),
+    radial-gradient(
+      circle,
+      #fffdf7 0%,
+      #eee4d1 100%
+    );
+  box-shadow:
+    inset 0 0 0 5px #fffdf7,
+    inset 0 0 0 7px var(--gold-light),
+    0 4px 8px rgba(0,0,0,.12);
+  font-size: 29px;
+  z-index: 1;
+}
+
+/* 時計の針 */
+.timer-display::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  top: 25%;
+  width: 4px;
+  height: 25%;
+  border-radius: 4px;
+  background: var(--navy);
+  transform: rotate(35deg);
+  transform-origin: 50% 100%;
+  z-index: -1;
+}
+
+.timer-display::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 17%;
+  width: 2px;
+  height: 33%;
+  border-radius: 4px;
+  background: var(--burgundy);
+  transform: rotate(145deg);
+  transform-origin: 50% 100%;
+  z-index: -1;
+}
+
+/* 時計の脚 */
+.timer-bottomline {
+  position: relative;
+  margin-top: 15px;
+}
+
+.timer-bottomline::before,
+.timer-bottomline::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 28px;
+  height: 8px;
+  border-radius: 0 0 5px 5px;
+  background: var(--navy);
+}
+
+.timer-bottomline::before {
+  left: 30px;
+  transform: rotate(12deg);
+}
+
+.timer-bottomline::after {
+  right: 30px;
+  transform: rotate(-12deg);
+}
+
+/* スマホ */
+@media (max-width: 760px) {
+  .calendar-panel {
+    width: 100%;
+  }
+
+  .timer-panel {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: auto;
+    width: min(260px, calc(100vw - 24px));
+  }
+
+  .timer-display {
+    width: 145px;
+    height: 145px;
+    font-size: 25px;
+  }
+}
+/* =====================================
+   レトロ・フリップ時計デザイン
+===================================== */
+
+/* 時計本体 */
+.timer-panel {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow:
+    0 12px 30px rgba(41, 54, 74, 0.18),
+    inset 0 0 0 4px #f4efe3;
+}
+
+/* 以前の目覚まし時計のベルを削除 */
+.timer-panel::before,
+.timer-panel::after {
+  display: none;
+}
+
+/* 時間表示：フリップ時計風 */
+.timer-display {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 230px;
+  height: 105px;
+  margin: 18px auto;
+
+  border: 2px solid #202b3b;
+  border-radius: 9px;
+
+  /* 上下に分かれたフリップパネル */
+  background:
+    linear-gradient(
+      to bottom,
+      #43516a 0%,
+      #43516a 49%,
+      #202b3b 49%,
+      #202b3b 51%,
+      #29364a 51%,
+      #29364a 100%
+    );
+
+  color: #fffdf7;
+  font-family: "DM Serif Display", serif;
+  font-size: 48px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 3px;
+
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+
+  box-shadow:
+    0 5px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+/* 時計の針・以前の文字盤装飾を削除 */
+.timer-display::before,
+.timer-display::after {
+  display: none;
+}
+
+/* 数字の中央に入る細い境目 */
+.timer-display {
+  overflow: hidden;
+}
+
+/* 時間設定欄 */
+.timer-setting {
+  margin: 12px 0 15px;
+  font-size: 11px;
+}
+
+.timer-setting input {
+  border-radius: 7px;
+  padding: 7px;
+}
+
+/* ボタン */
+.timer-buttons {
+  gap: 8px;
+}
+
+.timer-buttons button {
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  font-size: 11px;
+  transition: 0.2s ease;
+}
+
+.timer-buttons button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* 下部の飾りをシンプルに */
+.timer-bottomline {
+  margin-top: 15px;
+  padding-top: 12px;
+  font-size: 9px;
+}
+
+.timer-bottomline::before,
+.timer-bottomline::after {
+  display: none;
+}
+
+/* スマホ対応 */
+@media (max-width: 760px) {
+  .timer-panel {
+    width: min(280px, calc(100vw - 24px));
+    padding: 16px;
+  }
+
+  .timer-display {
+    width: 210px;
+    max-width: 100%;
+    height: 90px;
+    font-size: 42px;
+  }
+
+  .timer-buttons button {
+    min-height: 35px;
+    padding: 7px 11px;
+    border-radius: 12px;
   }
 }
